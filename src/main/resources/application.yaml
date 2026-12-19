@@ -1,3 +1,8 @@
 spring:
   application:
-    name: practica4
+    name: practica4			
+  datasource: 
+    url: jdbc:oracle:thin:@localhost:1521/XEPDB1
+    username: Practica4
+    password: 12042005
+    driver-class-name: oracle.jdbc.OracleDriver
