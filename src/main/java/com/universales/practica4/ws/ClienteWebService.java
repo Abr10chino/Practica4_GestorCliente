@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.universales.practica4.entity.Cliente;
+import com.universales.practica4.service.ClienteService;
 import com.universales.practica4.util.ClienteUtil;
 import com.universales.practica4.dto.CargaMasivaResponseDto;
 import com.universales.practica4.dto.GeneralReponseDto;
@@ -18,9 +19,11 @@ import com.universales.practica4.dto.GeneralReponseDto;
 public class ClienteWebService {
 	
 	private final ClienteUtil clienteUtil;
+	private final ClienteService clienteService;
 	
-	public ClienteWebService(ClienteUtil clienteUtil) {
+	public ClienteWebService(ClienteUtil clienteUtil, ClienteService clienteService) {
 		this.clienteUtil = clienteUtil;
+		this.clienteService = clienteService;
 	}
 
 	
@@ -49,7 +52,14 @@ public class ClienteWebService {
 	            return ResponseEntity.status(response.getStatus()).body(response);
 	        }
 	        
-	        response = clienteUtil.toGeneralResponse(HttpStatus.OK.value(), "Carga exitosa", null);
+	        CargaMasivaResponseDto resultado = clienteService.procesarArchivoExcel(archivo);
+	        
+	        if (resultado.getRegistrosRechazados() >= 1) {
+	            response = clienteUtil.toGeneralResponse(HttpStatus.BAD_REQUEST.value(), "Carga exitosa (con errores en datos)", resultado);
+	            return ResponseEntity.badRequest().body(response);
+	        }
+	        
+	        response = clienteUtil.toGeneralResponse(HttpStatus.OK.value(), "Carga exitosa", resultado);
 
 	        return ResponseEntity.ok(response);
 
