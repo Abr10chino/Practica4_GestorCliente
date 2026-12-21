@@ -8,4 +8,8 @@ import com.universales.practica4.entity.Cliente;
 @Repository("clienteRepository")
 public interface ClienteRepository extends JpaRepository<Cliente, Long>{
 
+	boolean existsByNit(String nit);
+	
+	boolean existsByDpi(String dpi);
+	
 }

@@ -10,6 +10,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.universales.practica4.entity.Cliente;
 import com.universales.practica4.util.ClienteUtil;
+import com.universales.practica4.dto.CargaMasivaResponseDto;
 import com.universales.practica4.dto.GeneralReponseDto;
 
 @RestController
@@ -24,10 +25,10 @@ public class ClienteWebService {
 
 	
 	@PostMapping("/importarArchivo")
-	public ResponseEntity<GeneralReponseDto<Cliente>> crearArchivo(
+	public ResponseEntity<GeneralReponseDto<CargaMasivaResponseDto>> crearArchivo(
 	        @RequestParam(value = "archivo", required = false) MultipartFile archivo) {
 
-	    GeneralReponseDto<Cliente> response = new GeneralReponseDto<>();
+	    GeneralReponseDto<CargaMasivaResponseDto> response = new GeneralReponseDto<>();
 
 	    try {
 

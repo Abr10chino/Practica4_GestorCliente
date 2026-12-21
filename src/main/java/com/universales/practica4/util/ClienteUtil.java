@@ -6,6 +6,7 @@ import java.util.stream.IntStream;
 
 import org.springframework.stereotype.Component;
 
+import com.universales.practica4.dto.ErrorCargaDto;
 import com.universales.practica4.dto.GeneralReponseDto;
 
 @Component
@@ -20,6 +21,16 @@ public class ClienteUtil {
 		response.setPayload(payload);
 		
 		return response;
+		
+	}
+	
+	public ErrorCargaDto crearError(int fila, String mensaje) {
+		
+		ErrorCargaDto error = new ErrorCargaDto();
+		error.setFila(fila);
+		error.setMensaje(mensaje);
+		
+		return error;
 		
 	}
 	
