@@ -1,0 +1,63 @@
+package com.universales.practica4.ws;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.universales.practica4.entity.Cliente;
+import com.universales.practica4.util.ClienteUtil;
+import com.universales.practica4.dto.GeneralReponseDto;
+
+@RestController
+@RequestMapping("/cliente")
+public class ClienteWebService {
+	
+	private final ClienteUtil clienteUtil;
+	
+	public ClienteWebService(ClienteUtil clienteUtil) {
+		this.clienteUtil = clienteUtil;
+	}
+
+	
+	@PostMapping("/importarArchivo")
+	public ResponseEntity<GeneralReponseDto<Cliente>> crearArchivo(
+	        @RequestParam(value = "archivo", required = false) MultipartFile archivo) {
+
+	    GeneralReponseDto<Cliente> response = new GeneralReponseDto<>();
+
+	    try {
+
+	        if (archivo == null || archivo.isEmpty()) {
+	            
+	            response = clienteUtil.toGeneralResponse(HttpStatus.BAD_REQUEST.value(), "Error: Necesita enviar un archivo", null);
+
+	            return ResponseEntity.badRequest().body(response);
+	        }
+	        
+	        String nombreArchivo = archivo.getOriginalFilename().toLowerCase();
+
+	        if (nombreArchivo == null ||
+	            (!nombreArchivo.endsWith(".xlsx") && !nombreArchivo.endsWith(".xls"))) {
+	            
+	            response = clienteUtil.toGeneralResponse(HttpStatus.UNSUPPORTED_MEDIA_TYPE.value(), "Error: El archivo cargado no es válido", null);
+
+	            return ResponseEntity.status(response.getStatus()).body(response);
+	        }
+	        
+	        response = clienteUtil.toGeneralResponse(HttpStatus.OK.value(), "Carga exitosa", null);
+
+	        return ResponseEntity.ok(response);
+
+	    } catch (Exception e) {
+	        
+	        response = clienteUtil.toGeneralResponse(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Error en el servidor", null);
+
+	        return ResponseEntity.internalServerError().body(response);
+	    }
+	}
+	
+}
