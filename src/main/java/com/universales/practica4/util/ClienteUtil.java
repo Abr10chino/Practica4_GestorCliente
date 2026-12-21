@@ -111,8 +111,8 @@ public class ClienteUtil {
 		
 		if(dpi != null && !dpi.isBlank() && dpi.matches("\\d+") && dpi.length() == 13) {
 			
-			String municipio = dpi.substring(9, 11);
-			String departamento = dpi.substring(11, 13);
+			String departamento = dpi.substring(9, 11);
+			String municipio = dpi.substring(11, 13);
 			
 			int codigoDepartamento = Integer.parseInt(departamento);
 	        int codigoMunicipio = Integer.parseInt(municipio);

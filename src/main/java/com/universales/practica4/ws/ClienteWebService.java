@@ -55,9 +55,11 @@ public class ClienteWebService {
 	        
 	        CargaMasivaResponseDto resultado = clienteService.procesarArchivoExcel(archivo);
 	        
-	        if (resultado.getRegistrosRechazados() >= 1) {
-	            response = clienteUtil.toGeneralResponse(HttpStatus.BAD_REQUEST.value(), "Carga exitosa (con errores en datos)", resultado);
+	        if("Error de estructura en el archivo".equals(resultado.getMensaje())) {
+	        	
+	        	response = clienteUtil.toGeneralResponse(HttpStatus.BAD_REQUEST.value(), "Error: Archivo invalido", resultado);
 	            return ResponseEntity.badRequest().body(response);
+	        	
 	        }
 	        
 	        response = clienteUtil.toGeneralResponse(HttpStatus.OK.value(), "Carga exitosa", resultado);
