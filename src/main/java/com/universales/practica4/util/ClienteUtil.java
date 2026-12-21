@@ -4,8 +4,11 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.stream.IntStream;
 
+import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.ss.usermodel.Row;
 import org.springframework.stereotype.Component;
 
+import com.universales.practica4.dto.CargaMasivaResponseDto;
 import com.universales.practica4.dto.ErrorCargaDto;
 import com.universales.practica4.dto.GeneralReponseDto;
 
@@ -32,6 +35,36 @@ public class ClienteUtil {
 		
 		return error;
 		
+	}
+	
+	public void registrarError(CargaMasivaResponseDto response, int numeroFila, String mensaje) {
+
+	    response.setRegistrosRechazados(response.getRegistrosRechazados() + 1);
+
+	    response.getErrores().add(crearError(numeroFila, mensaje));
+
+	}
+	
+	public String obtenerValorCelda(Row fila, int columna, DataFormatter formateador) {
+
+	    if(fila.getCell(columna) == null) {
+	        return "";
+	    }
+
+	    return formateador.formatCellValue(fila.getCell(columna)).trim();
+
+	}
+	
+	public boolean verificarEncabezado(Row encabezado) {
+
+	    return encabezado != null && encabezado.getLastCellNum() >= 8;
+
+	}
+	
+	public String normalizarNit(String nit) {
+
+	    return nit.replaceAll("[^A-Za-z0-9]", "").trim().toUpperCase();
+
 	}
 	
 	public boolean verificadorNitValidoGuatemala(String nit) {
