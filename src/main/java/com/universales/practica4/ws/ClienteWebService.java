@@ -69,7 +69,7 @@ public class ClienteWebService {
 	    } catch (Exception e) {
 	    	
 	        log.error("Error en carga masiva en el servidor", e);
-	        response = clienteUtil.toGeneralResponse(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Error en el servidor", null);
+	        response = clienteUtil.toGeneralResponse(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Error interno al procesar el archivo", null);
 
 	        return ResponseEntity.internalServerError().body(response);
 	    }

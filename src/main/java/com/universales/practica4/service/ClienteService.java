@@ -114,8 +114,8 @@ public class ClienteService {
 	
 	    } catch(Exception e) {
 	
-	    	log.error("Error al procesar el archivo Excel: " + e.getMessage(), e);
-	        throw new RuntimeException("Error al procesar el archivo Excel", e);
+	    	log.error("Error al procesar el archivo Excel: " + e.getMessage());
+	        throw new IllegalStateException("Error al procesar el archivo Excel");
 	
 	    } finally {
 	
